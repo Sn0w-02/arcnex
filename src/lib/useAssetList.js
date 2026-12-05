@@ -20,15 +20,19 @@ export function useAssetList(type) {
         setLoading(true);
         setError('');
         const key = type === 'image' ? 'gallery_asset_id' : 'model_asset_id';
-        Promise.all([
+        Promise.allSettled([
             fetchAssets(type), fetchFavoriteIds(type, user?.id),
-            supabase.from('favorites').select(key).not(key, 'is', null)
+            user ? supabase.from('favorites').select(key).not(key, 'is', null) : Promise.resolve({ data: null })
         ])
             .then(([items, ids, counts]) => {
-                if (counts.error) throw counts.error;
+                if (items.status === 'rejected') throw items.reason;
                 const totals = {};
-                (counts.data ?? []).forEach(row => { if (row[key]) totals[row[key]] = (totals[row[key]] || 0) + 1; });
-                if (active) { setAssets(items.map(asset => ({ ...asset, likes: totals[asset.id] || 0 }))); setLiked(ids); }
+                const countData = counts.status === 'fulfilled' && !counts.value.error ? counts.value.data : null;
+                (countData ?? []).forEach(row => { if (row[key]) totals[row[key]] = (totals[row[key]] || 0) + 1; });
+                if (active) {
+                    setAssets(items.value.map(asset => ({ ...asset, likes: countData ? totals[asset.id] || 0 : asset.likes })));
+                    setLiked(ids.status === 'fulfilled' ? ids.value : []);
+                }
             })
             .catch(err => { if (active) setError(err.message); })
             .finally(() => { if (active) setLoading(false); });
