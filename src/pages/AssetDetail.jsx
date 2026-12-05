@@ -114,8 +114,10 @@ export default function AssetDetail({ type = 'image' }) {
                             <div><dt>Availability</dt><dd>{canDownload ? '다운로드 파일 연결됨' : '미리보기 전용'}</dd></div>
                         </dl>
                         <div className="asset-detail__actions">
-                            {canDownload ? <a className="asset-detail__download" href={asset.downloadUrl} target="_blank" rel="noopener noreferrer">
+                            {canDownload ? user ? <a className="asset-detail__download" href={asset.downloadUrl} target="_blank" rel="noopener noreferrer">
                                 <Download size={18} /> 파일 열기 / 다운로드</a>
+                                : <button className="asset-detail__download" type="button" onClick={() => setError('파일을 이용하려면 로그인해주세요.')}>
+                                    <Download size={18} /> 파일 열기 / 다운로드</button>
                                 : <button className="asset-detail__download" type="button" disabled><Download size={18} /> 파일 없음</button>}
                             <button className={`asset-detail__like ${liked ? 'is-liked' : ''}`} type="button" disabled={saving}
                                 aria-pressed={liked} onClick={toggleLike}><Heart size={18} fill={liked ? 'currentColor' : 'none'} />
