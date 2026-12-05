@@ -256,3 +256,63 @@
         padding: 26px
     }
 }
+
+.account-demo {
+    margin-top: 22px;
+    padding: 16px;
+    background: #faf9f6;
+    border: 1px solid #eeeae4;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6
+}
+
+.account-demo>strong {
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: #887d6c
+}
+
+.account-demo p {
+    margin: 6px 0 10px;
+    color: #77766f
+}
+
+.account-demo dl {
+    margin: 0 0 12px
+}
+
+.account-demo dl div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px
+}
+
+.account-demo dt {
+    color: #77766f
+}
+
+.account-demo dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-weight: 650
+}
+
+.account-demo button {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #d9cdbd;
+    border-radius: 7px;
+    background: #fff;
+    color: #62513c
+}
+
+.account-demo button:hover:not(:disabled) {
+    background: #f0e9df
+}
+
+.account-demo button:disabled {
+    opacity: .5;
+    cursor: not-allowed
+}

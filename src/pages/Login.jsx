@@ -181,6 +181,17 @@ export default function Login() {
                         <ArrowRight size={18} />
                     </button>
                 </form>
+                {mode === "login" && (
+                    <div className="account-demo">
+                        <strong>DEMO ACCOUNT</strong>
+                        <p>회원가입 없이 ARCNEX의 기능을 체험해 보세요.</p>
+                        <dl><div><dt>Email</dt><dd>demo@example.com</dd></div>
+                            <div><dt>Password</dt><dd>demo123!</dd></div></dl>
+                        <button type="button" disabled={loading} onClick={() => {
+                            setForm(prev => ({ ...prev, email: "demo@example.com", password: "demo123!" })); setNotice("");
+                        }}>테스트 계정 자동 입력</button>
+                    </div>
+                )}
                 <p className="account-footnote">
                     둘러보고 싶다면 <Link to="/gallery">갤러리로 이동</Link>
                 </p>
