@@ -1,7 +1,5 @@
-
 import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { supabase } from './supabase';
 import { fetchAssets, fetchFavoriteIds, setFavorite } from './assetApi';
 
 export function useAssetList(type) {
@@ -19,18 +17,14 @@ export function useAssetList(type) {
         let active = true;
         setLoading(true);
         setError('');
-        const key = type === 'image' ? 'gallery_asset_id' : 'model_asset_id';
+
         Promise.allSettled([
-            fetchAssets(type), fetchFavoriteIds(type, user?.id),
-            user ? supabase.from('favorites').select(key).not(key, 'is', null) : Promise.resolve({ data: null })
+            fetchAssets(type), fetchFavoriteIds(type, user?.id)
         ])
-            .then(([items, ids, counts]) => {
+            .then(([items, ids]) => {
                 if (items.status === 'rejected') throw items.reason;
-                const totals = {};
-                const countData = counts.status === 'fulfilled' && !counts.value.error ? counts.value.data : null;
-                (countData ?? []).forEach(row => { if (row[key]) totals[row[key]] = (totals[row[key]] || 0) + 1; });
                 if (active) {
-                    setAssets(items.value.map(asset => ({ ...asset, likes: countData ? totals[asset.id] || 0 : asset.likes })));
+                    setAssets(items.value);
                     setLiked(ids.status === 'fulfilled' ? ids.value : []);
                 }
             })
